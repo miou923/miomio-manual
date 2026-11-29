@@ -24,7 +24,7 @@
 
   <div class="manual-layout">
 
-    <!-- 左側の目次 -->
+    <!-- 目次 -->
 
     <aside class="manual-sidebar">
 
@@ -78,7 +78,13 @@
           ワールドの雰囲気に合わせて自由にカスタマイズできます。
         </p>
 
-        <!-- 完成画像を後から追加 -->
+        <a href="stamp-preview.png" target="_blank" rel="noopener noreferrer">
+          <img class="manual-image" src="stamp-preview.png" alt="スタンプカードの完成イメージ">
+        </a>
+
+        <p class="manual-image-caption">
+          スタンプカードの動作イメージ
+        </p>
 
       </section>
 
@@ -122,7 +128,7 @@
           <li>ギミック制御用スクリプト</li>
           <li>台紙用Material</li>
           <li>スタンプ用Material</li>
-          <li>スタンプTexture素材</li>
+          <li>6種類のスタンプデザイン</li>
           <li>台紙Texture素材</li>
           <li>オリジナル台紙制作用透過テンプレート</li>
         </ul>
@@ -130,8 +136,11 @@
         <h3>フォルダ構成</h3>
 
         <pre class="folder-tree">ミオミオ共和国
+├─ ミオ式StampGimmick.prefab
 └─ ミオ式StampGimmick
    ├─ mat
+   │  ├─ CardMaterial
+   │  ├─ StampMaterial
    │  └─ スタンプmaterial
    ├─ script
    └─ tex
@@ -191,6 +200,11 @@
           同じ日に再度スタンプを押すことはできません。
         </p>
 
+        <p>
+          スタンプは押印した回数に応じて、
+          1番から順番に表示されます。
+        </p>
+
         <h3>月ごとのリセットについて</h3>
 
         <p>
@@ -222,8 +236,6 @@
             付属のUnityPackageをインポートしてください。
           </p>
 
-          <!-- スクリーンショット追加予定 -->
-
         </div>
 
         <div class="manual-step">
@@ -234,11 +246,29 @@
 
           <p>
             Projectウィンドウから
-            「ミオ式StampGimmick」Prefabを探し、
+            「Assets / ミオミオ共和国」を開きます。
+          </p>
+
+          <p>
+            「ミオ式StampGimmick」Prefabを
             Hierarchyにドラッグ＆ドロップしてください。
           </p>
 
-          <!-- スクリーンショット追加予定 -->
+          <a href="stamp-prefab.png" target="_blank" rel="noopener noreferrer">
+            <img class="manual-image" src="stamp-prefab.png" alt="Prefabの場所と設置方法">
+          </a>
+
+          <p class="manual-image-caption">
+            PrefabをHierarchyにドラッグ＆ドロップ
+          </p>
+
+          <a href="stamp-hierarchy.png" target="_blank" rel="noopener noreferrer">
+            <img class="manual-image" src="stamp-hierarchy.png" alt="Prefab設置後のHierarchy">
+          </a>
+
+          <p class="manual-image-caption">
+            Hierarchyへの設置完了
+          </p>
 
         </div>
 
@@ -249,11 +279,14 @@
           <h3>配置の調整</h3>
 
           <p>
-            ワールド内のお好みの場所に設置し、
-            位置・向き・大きさを調整してください。
+            Hierarchyの「ミオ式StampGimmick」を選択し、
+            ワールド内のお好みの場所に設置してください。
           </p>
 
-          <!-- スクリーンショット追加予定 -->
+          <p>
+            親オブジェクトのTransformから、
+            位置・向き・大きさを調整できます。
+          </p>
 
         </div>
 
@@ -261,11 +294,16 @@
 
           <span class="step-number">STEP 04</span>
 
-          <h3>台紙の変更</h3>
+          <h3>デザインの変更</h3>
 
           <p>
-            初期状態では制作者のロゴ画像が設定されています。
-            次項の手順に従って、お好みの台紙画像に変更してください。
+            初期状態ではスタンプに制作者のロゴ画像が
+            設定されています。
+          </p>
+
+          <p>
+            次項以降の手順に従って、
+            台紙やスタンプをお好みのデザインに変更してください。
           </p>
 
         </div>
@@ -288,13 +326,18 @@
         </p>
 
         <ol>
-          <li>ProjectウィンドウからCardMaterialを選択します。</li>
-          <li>Inspectorに表示されるTexture欄を確認します。</li>
+          <li>ProjectウィンドウのmatフォルダからCardMaterialを選択します。</li>
+          <li>Inspectorに表示されるAlbedoのTexture欄を確認します。</li>
           <li>使用したい台紙画像をTexture欄にドラッグ＆ドロップします。</li>
-          <li>台紙の表示が変更されたことを確認してください。</li>
         </ol>
 
-        <!-- CardMaterialのスクリーンショット追加予定 -->
+        <a href="card-material.png" target="_blank" rel="noopener noreferrer">
+          <img class="manual-image" src="card-material.png" alt="CardMaterialのTexture変更方法">
+        </a>
+
+        <p class="manual-image-caption">
+          CardMaterialのTextureを差し替える
+        </p>
 
         <p class="manual-note">
           台紙画像は正方形（1：1）を推奨します。
@@ -326,23 +369,25 @@
           <div>済</div>
         </div>
 
-        <!-- スタンプ素材一覧の画像を後から追加 -->
-
         <p>
-          matフォルダ内の「スタンプmaterial」フォルダに、
-          各デザインのMaterialが格納されています。
+          各デザインのMaterialは、
+          matフォルダ内の「スタンプmaterial」フォルダに
+          格納されています。
         </p>
 
-        <p>
-          31個のスタンプは共通のStampMaterialを使用しています。
-          全スタンプのデザインをまとめて変更する場合は、
-          StampMaterialのTextureを変更してください。
-        </p>
+        <ol>
+          <li>HierarchyからStamp01をクリックします。</li>
+          <li>Shiftキーを押しながらStamp31をクリックし、31個のスタンプをまとめて選択します。</li>
+          <li>InspectorのMesh Renderer内にあるMaterialsを確認します。</li>
+          <li>お好みのスタンプ用MaterialをElement 0にドラッグ＆ドロップします。</li>
+        </ol>
 
-        <p>
-          付属のスタンプ用Materialを使用する場合は、
-          対象のスタンプのMaterial欄へ
-          お好みのMaterialをドラッグ＆ドロップしてください。
+        <a href="stamp-materials.png" target="_blank" rel="noopener noreferrer">
+          <img class="manual-image" src="stamp-materials.png" alt="スタンプMaterialの一括変更方法">
+        </a>
+
+        <p class="manual-image-caption">
+          31個のスタンプをまとめて選択し、Materialを変更する
         </p>
 
         <h3>スタンプの色変更</h3>
@@ -354,11 +399,23 @@
 
         <ol>
           <li>使用しているスタンプ用Materialを選択します。</li>
-          <li>InspectorのTexture横にあるカラー設定を選択します。</li>
-          <li>お好みの色に変更します。</li>
+          <li>InspectorのAlbedo横にあるカラー設定をクリックします。</li>
+          <li>カラーパネルからお好みの色に変更します。</li>
         </ol>
 
-        <!-- Materialのカラー設定画像を後から追加 -->
+        <a href="stamp-color.png" target="_blank" rel="noopener noreferrer">
+          <img class="manual-image" src="stamp-color.png" alt="スタンプMaterialの色変更方法">
+        </a>
+
+        <p class="manual-image-caption">
+          Materialのカラー設定からスタンプの色を変更する
+        </p>
+
+        <p>
+          31個のスタンプに同じMaterialを使用している場合、
+          Materialの色を変更するだけですべてのスタンプに
+          変更が反映されます。
+        </p>
 
         <p class="manual-note">
           スタンプ用MaterialはCutoutに設定済みです。
@@ -385,7 +442,7 @@
           </tr>
           <tr>
             <th>StampCount</th>
-            <td>現在の押印数（例：1 / 31）</td>
+            <td>現在の押印数（例：8 / 31）</td>
           </tr>
           <tr>
             <th>Message</th>
@@ -401,7 +458,13 @@
           <li>カラー設定からお好みの文字色に変更します。</li>
         </ol>
 
-        <!-- Text Viewのスクリーンショット追加予定 -->
+        <a href="text-color.png" target="_blank" rel="noopener noreferrer">
+          <img class="manual-image" src="text-color.png" alt="Text Viewの文字色変更方法">
+        </a>
+
+        <p class="manual-image-caption">
+          Text Viewのカラー設定
+        </p>
 
         <p class="manual-note">
           台紙の背景色に合わせて、文字が読みやすくなるように
@@ -424,15 +487,27 @@
           透過テンプレートが付属しています。
         </p>
 
+        <p>
+          texフォルダ内の「台紙texture」にある
+          自作用テンプレートをご利用ください。
+        </p>
+
+        <a href="card-template.png" target="_blank" rel="noopener noreferrer">
+          <img class="manual-image" src="card-template.png" alt="自作用台紙テンプレートの場所">
+        </a>
+
+        <p class="manual-image-caption">
+          オリジナル台紙制作用テンプレート
+        </p>
+
         <ol>
-          <li>画像編集ソフトで正方形のキャンバスを作成します。</li>
-          <li>お好みの背景や装飾を制作します。</li>
-          <li>付属の透過テンプレートを重ねます。</li>
+          <li>付属の透過テンプレートを画像編集ソフトで開きます。</li>
+          <li>テンプレートの下に背景や装飾を追加します。</li>
+          <li>お好みのデザインに仕上げます。</li>
           <li>PNG形式で画像を書き出します。</li>
+          <li>完成した画像をUnityにインポートします。</li>
           <li>CardMaterialのTextureに設定します。</li>
         </ol>
-
-        <!-- 透過テンプレートの画像を後から追加 -->
 
         <p class="manual-note">
           テンプレートの配置や縦横比を変更すると、
@@ -451,6 +526,11 @@
           <li>Materialで色を変更する場合は白色で制作してください。</li>
           <li>制作した画像をStampMaterialのTextureに設定してください。</li>
         </ul>
+
+        <p>
+          StampMaterial以外のMaterialを使用している場合は、
+          対象のMaterialのTextureを変更してください。
+        </p>
 
       </section>
 
