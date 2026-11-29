@@ -256,3 +256,339 @@ footer {
     padding: 10px 20px;
   }
 }
+
+
+/* ==============================
+   製品マニュアル共通デザイン
+============================== */
+
+.manual-layout {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  gap: 40px;
+  max-width: 1250px;
+  margin: 0 auto;
+  padding: 40px 30px;
+  align-items: start;
+}
+
+/* 左側の目次 */
+
+.manual-sidebar {
+  position: sticky;
+  top: 25px;
+  max-height: calc(100vh - 50px);
+  overflow-y: auto;
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 20px 15px;
+}
+
+.sidebar-title {
+  margin: 0 10px 15px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--theme-color);
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+.manual-sidebar a {
+  display: block;
+  padding: 10px;
+  color: var(--text-color);
+  text-decoration: none;
+  font-size: 13px;
+  border-radius: 4px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.manual-sidebar a:hover {
+  background: #f5e5ed;
+  color: var(--theme-color);
+}
+
+/* 説明書本文 */
+
+.manual-content {
+  min-width: 0;
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 40px;
+}
+
+.manual-heading {
+  margin-bottom: 45px;
+  padding-bottom: 25px;
+  border-bottom: 2px solid var(--border-color);
+}
+
+.manual-heading h2 {
+  margin: 10px 0;
+  font-size: 32px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.manual-heading p {
+  margin: 5px 0;
+}
+
+.manual-content section {
+  margin: 0 0 60px;
+  scroll-margin-top: 25px;
+}
+
+.manual-content section h2 {
+  margin: 0 0 25px;
+  padding: 0 0 12px 15px;
+  border-left: 4px solid var(--theme-color);
+  border-bottom: 1px solid var(--border-color);
+  font-size: 24px;
+  letter-spacing: 1px;
+  text-align: left;
+}
+
+.manual-content h3 {
+  margin-top: 30px;
+  margin-bottom: 12px;
+  color: var(--theme-color);
+  font-size: 18px;
+}
+
+.manual-content p,
+.manual-content li {
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.manual-content li {
+  margin: 8px 0;
+}
+
+.manual-content ul,
+.manual-content ol {
+  padding-left: 25px;
+}
+
+/* 表 */
+
+.manual-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  font-size: 14px;
+}
+
+.manual-table th,
+.manual-table td {
+  padding: 14px;
+  border: 1px solid var(--border-color);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.manual-table th {
+  width: 35%;
+  background: #f5e5ed;
+  color: var(--theme-color);
+}
+
+.manual-table td {
+  background: #ffffff;
+}
+
+/* フォルダ構成 */
+
+.folder-tree {
+  padding: 20px;
+  background: #f8f3f6;
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+  color: var(--text-color);
+  font-family: monospace;
+  font-size: 14px;
+  line-height: 1.9;
+  overflow-x: auto;
+}
+
+/* 導入手順 */
+
+.manual-step {
+  padding: 25px;
+  margin: 20px 0;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+}
+
+.step-number {
+  display: inline-block;
+  padding: 3px 12px;
+  background: var(--theme-color);
+  color: #ffffff;
+  font-size: 12px;
+  letter-spacing: 2px;
+  border-radius: 3px;
+}
+
+.manual-step h3 {
+  margin-top: 12px;
+}
+
+/* 注意書き */
+
+.manual-note {
+  padding: 15px 20px;
+  background: #fff5fa;
+  border-left: 3px solid var(--theme-color);
+  border-radius: 3px;
+  font-size: 13px !important;
+}
+
+/* スタンプ素材一覧 */
+
+.stamp-design-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.stamp-design-list div {
+  padding: 20px 10px;
+  background: #fff5fa;
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+  text-align: center;
+  font-size: 14px;
+}
+
+/* スクリーンショット */
+
+.manual-image {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 20px auto;
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+}
+
+.manual-image-caption {
+  text-align: center;
+  color: var(--theme-color);
+  font-size: 12px !important;
+}
+
+/* 利用規約 */
+
+.license-allowed {
+  list-style: none;
+  padding-left: 0 !important;
+}
+
+.license-allowed li::before {
+  content: "○";
+  margin-right: 12px;
+  color: #47836a;
+  font-weight: bold;
+}
+
+.license-prohibited {
+  list-style: none;
+  padding-left: 0 !important;
+}
+
+.license-prohibited li::before {
+  content: "×";
+  margin-right: 12px;
+  color: #b45a5a;
+  font-weight: bold;
+}
+
+/* 一覧に戻るボタン */
+
+.manual-back {
+  text-align: center;
+  padding-top: 30px;
+  border-top: 1px solid var(--border-color);
+}
+
+.manual-back a {
+  display: inline-block;
+  padding: 12px 25px;
+  color: var(--theme-color);
+  border: 1px solid var(--theme-color);
+  border-radius: 5px;
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+.manual-back a:hover {
+  background: var(--theme-color);
+  color: #ffffff;
+}
+
+/* タブレット・スマートフォン対応 */
+
+@media screen and (max-width: 850px) {
+
+  .manual-layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 20px;
+  }
+
+  .manual-sidebar {
+    position: static;
+    max-height: none;
+  }
+
+  .manual-content {
+    padding: 25px;
+  }
+}
+
+@media screen and (max-width: 600px) {
+
+  .manual-layout {
+    padding: 12px;
+  }
+
+  .manual-content {
+    padding: 18px;
+  }
+
+  .manual-heading h2 {
+    font-size: 25px;
+  }
+
+  .manual-content section h2 {
+    font-size: 20px;
+  }
+
+  .manual-content h3 {
+    font-size: 17px;
+  }
+
+  .manual-table th,
+  .manual-table td {
+    padding: 10px;
+    font-size: 12px;
+  }
+
+  .manual-step {
+    padding: 15px;
+  }
+
+  .stamp-design-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .manual-content .support-links {
+    flex-wrap: wrap;
+  }
+}
